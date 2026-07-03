@@ -1,0 +1,31 @@
+{% extends 'layouts/base.html' %} 
+
+{% block title %} Product Index{% endblock %} 
+
+{% block body_content %}
+<h1>Product List</h1>
+<table class="table table-hover">
+   <thead>
+    <tr>
+        <td>S.No</td>
+        <td>Title</td>
+        <td>Price</td>
+        <td>Quantity</td>
+        <td colspan="2">Action</td>
+    </tr>
+   </thead>
+   <tbody>
+    {% for product in products %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ product.title}}</td>
+        <td>{{ product.price}}</td>
+        <td>{{ product.quantity}}</td>
+        <td>{{ product.description}}</td>
+        <td><a href="#" class="btn btn-sm btn-primary">Edit</a></td>
+        <td><a href="#" class="btn btn-sm btn-danger">Delete</a></td>
+    </tr>
+    {% enfor s\%}
+   </tbody>
+</table>
+{% endblock %}
